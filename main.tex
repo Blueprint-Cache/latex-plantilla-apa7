@@ -1,0 +1,142 @@
+% PLANTILLA APA7
+% Creado por: Sebastian Silva
+% Última actualización: 17/11/2025
+% @COPYLEFT
+
+% Plantilla para la creación de documentos en formato APA7 utilizando LaTeX. Acondicionada para trabajos académicos universitarios.
+% Esta plantilla incluye portada, estructura básica del documento, referencias, índices de figuras y tablas.
+% Plantilla modificada a partir de la plantilla created por Isaac Palma Medina: https://www.overleaf.com/latex/templates/plantilla-apa7/swsvntsgyvbx
+
+%+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+%++ Importe de paquetes adicionales
+\documentclass[stu, 12pt, letterpaper, donotrepeattitle, floatsintext, natbib]{apa7}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc} % Paquete para codificación de fuentes
+\usepackage{comment} % Paquete para creacion de comentarios -- \comment y \endcomment o \begin{comment} y \end{comment} 
+\usepackage{marvosym} % Paquete para símbolos adicionales
+\usepackage{graphicx} % Paquete para incluir imágenes
+\usepackage{float} % Paquete para manejo de figuras y tablas
+\usepackage{xcolor} % Paquete para manejo de colores
+\usepackage[spanish]{babel} % Paquete para idioma español
+\usepackage{csquotes} % Paquete para citas
+\usepackage{geometry}   % Paquete para márgenes
+\usepackage{apacite} % Paquete para formato de referencias APA7
+\usepackage{setspace} % Paquete para control de interlineado
+
+%++ Importar portada
+% La portada fue separada en un archivo independiente (frontpage.tex) para facilitar su edición y reutilización en otros documentos. Cualquier modificación en la portada debe realizarse en dicho archivo.
+\input frontpage.tex
+
+%++ Configuraciones de paquetes
+\geometry{margin=1in}   % Configuración de márgenes a 1 pulgada
+\doublespacing % Interlineado doble
+\selectlanguage{spanish} % Selección de idioma español
+\pagenumbering{arabic} % Numeración de páginas en números arabigos
+
+
+
+%* Cuerpo del documento
+\begin{document}
+
+\maketitle % Genera la portada definida en frontpage.tex
+
+\section{\large Título I}
+
+\cite{autor2020}
+En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.
+\subsection{Título II} 
+Una olla de algo más vaca que carnero, salpicón las más noches, duelos y quebrantos los sábados, lantejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes de su hacienda.
+\subsubsection{Título III}
+El resto della concluían sayo de velarte, calzas de velludo para las fiestas, con sus pantuflos de lo mesmo, y los días de entresemana se honraba con su vellorí de lo más fino.
+\paragraph{Título IV}
+Tenía en su casa una ama que pasaba de los cuarenta, y una sobrina que no llegaba a los veinte, y un mozo de campo y plaza, que así ensillaba el rocín como tomaba la podadera.
+\paragraph{Título V}
+Frisaba la edad de nuestro hidalgo con los cincuenta años; era de complexión recia, seco de carnes, enjuto de rostro, gran madrugador y amigo de la caza. 
+\subparagraph{Título VI}
+Quieren decir que tenía el sobrenombre de Quijada, o Quesada, que en esto hay alguna diferencia en los autores que deste caso escriben; aunque por conjeturas verosímiles se deja entender que se llamaba Quijana.
+
+% Ejemplo de inserción de imagen (formato APA 7)
+Como se puede observar en la Figura \ref{fig:ejemplo}, las imágenes se pueden incluir fácilmente en el documento.
+
+\begin{figure}[H]
+\centering
+\caption{\textit{Descripción de la Imagen de Ejemplo}}
+\label{fig:ejemplo}
+\includegraphics[width=0.6\textwidth]{images/ejemplo.png}
+\end{figure}
+
+\par
+\textit{Nota.} Las imágenes deben colocarse en la carpeta images/. En APA 7, los títulos de figuras se escriben en itálica, alineados a la izquierda, y el texto de nota va debajo de la figura.
+
+
+El siguiente es un ejemplo de tabla insertada sin referencia.
+% Ejemplo de tabla inline (sin caption, no aparece en índice de tablas)
+\begin{center}
+\begin{tabular}{|l|c|r|}
+\hline
+\textbf{Elemento} & \textbf{Cantidad} & \textbf{Precio} \\
+\hline
+Lanza & 1 & 50 \\
+Adarga & 1 & 30 \\
+Rocín & 1 & 200 \\
+\hline
+\end{tabular}
+\end{center}
+
+A continuación se presenta un ejemplo de tabla con referencia. Como se observa en la Tabla \ref{tab:ejemplo}, los datos pueden organizarse de manera clara y concisa.
+
+% Ejemplo de tabla con referencia (con caption, aparece en índice de tablas)
+\begin{table}[H]
+\centering
+\caption{Comparación de personajes principales}
+\label{tab:ejemplo}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Personaje} & \textbf{Edad} & \textbf{Ocupación} \\
+\hline
+Don Quijote & 50 & Hidalgo \\
+Sancho Panza & 40 & Labrador \\
+Dulcinea & 25 & Labradora \\
+\hline
+\end{tabular}
+\end{table}
+
+% Ejemplo de tabla APA 7 (sin líneas verticales ni horizontales internas)
+La Tabla \ref{tab:resultados} presenta los resultados obtenidos en el estudio comparativo de rendimiento académico.
+
+\begin{table}[H]
+\centering
+\caption{Resultados de Rendimiento Académico por Grupo}
+\label{tab:resultados}
+\begin{tabular}{lccc}
+\hline
+\textbf{Grupo} & \textbf{Media} & \textbf{DE} & \textbf{N} \\
+\hline
+Control & 7.5 & 1.2 & 30 \\
+Experimental A & 8.3 & 0.9 & 28 \\
+Experimental B & 8.7 & 1.1 & 32 \\
+\hline
+\end{tabular}
+\end{table}
+
+\textit{Nota.} DE = Desviación estándar; N = Tamaño de la muestra.
+
+\newpage
+
+% Referencias
+\renewcommand\refname{\large\textbf{Referencias}}
+\bibliography{references}
+\newpage
+
+% Fíguras
+\renewcommand{\listfigurename}{\largeÍndice de fíguras}
+\listoffigures
+\newpage
+
+% Tablas
+\renewcommand{\listtablename}{\largeÍndice de tablas}
+\listoftables
+
+
+\end{document}
