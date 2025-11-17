@@ -1,0 +1,6 @@
+**.*
+!main.tex
+!references.bib
+!frontpage.tex
+!images*/**.*
+!.gitignore
